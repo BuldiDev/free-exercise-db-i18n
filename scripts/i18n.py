@@ -16,6 +16,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 I18N = os.path.join(ROOT, "i18n")
 FIELDS = ("force", "level", "mechanic", "equipment", "category")
+LANG_NAMES = {"it": "Italiano", "es": "Español", "fr": "Français", "de": "Deutsch", "pt": "Português"}
 
 
 def load(path):
@@ -111,6 +112,14 @@ def cmd_build(langs):
         with open(path, "w", encoding="utf-8") as f:
             json.dump(result, f, ensure_ascii=False, separators=(",", ":"))
         print(f"wrote {os.path.relpath(path, ROOT)} ({len(result)} exercises)")
+    # list of everything that has a built file, read by the landing page
+    built = sorted(l for l in languages()
+                   if os.path.exists(os.path.join(ROOT, "dist", f"exercises.{l}.json")))
+    index = [{"code": "en", "name": "English", "file": "exercises.json"}]
+    index += [{"code": l, "name": LANG_NAMES.get(l, l), "file": f"exercises.{l}.json"} for l in built]
+    with open(os.path.join(ROOT, "dist", "languages.json"), "w", encoding="utf-8") as f:
+        json.dump(index, f, ensure_ascii=False, indent=1)
+        f.write("\n")
     return 0
 
 

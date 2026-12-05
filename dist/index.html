@@ -1,10 +1,233 @@
 <!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>free-exercise-db-i18n</title>
-<h1>free-exercise-db-i18n</h1>
-<p>Static data for apps. Source and docs: <a href="https://github.com/BuldiDev/free-exercise-db-i18n">github.com/BuldiDev/free-exercise-db-i18n</a></p>
-<ul>
-<li><a href="exercises.json">exercises.json</a> (English)</li>
-<li><a href="exercises.it.json">exercises.it.json</a> (Italian)</li>
-<li><a href="images/manifest.json">images/manifest.json</a></li>
-</ul>
+<meta name="description" content="876 exercises with translations and small WebP images, as static files for web and mobile apps.">
+<style>
+  :root {
+    --paper: #eceff2;
+    --ink: #121c26;
+    --muted: #55626f;
+    --tile: #dfe4e9;
+    --line: #c5ccd3;
+    --accent: #1b46c9;
+    --code: #121c26;
+    --code-ink: #dbe6f2;
+    --font: ui-sans-serif, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.55 var(--font);
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, select:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 72px 0 40px; }
+  h1 {
+    margin: 0 0 20px;
+    max-width: 14ch;
+    font-size: clamp(2.6rem, 8vw, 5.4rem);
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+  .lede { max-width: 52ch; margin: 0; font-size: 1.15rem; color: var(--muted); }
+  .lede strong { color: var(--ink); font-weight: 600; }
+
+  /* the live strip is the one loud thing on the page */
+  .live { padding: 8px 0 56px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 20px; }
+  .bar h2 { margin: 0; font-size: 1rem; font-weight: 700; }
+  .bar .note { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .bar .spacer { flex: 1; }
+  select, button.shuffle {
+    font: inherit; font-size: 0.95rem; color: var(--ink);
+    background: transparent; border: 1.5px solid var(--ink);
+    padding: 6px 12px; cursor: pointer;
+  }
+  button.shuffle:hover, select:hover { background: var(--ink); color: var(--paper); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 28px 18px;
+    list-style: none; margin: 0; padding: 0;
+  }
+  .grid figure { margin: 0; }
+  .shot {
+    display: block; position: relative; aspect-ratio: 3 / 2;
+    background: var(--tile); overflow: hidden;
+  }
+  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .shot img + img { opacity: 0; transition: opacity 0.12s steps(1, end); }
+  .grid li:hover .shot img + img, .grid li:focus-within .shot img + img { opacity: 1; }
+  .grid figcaption { margin-top: 8px; font-size: 0.92rem; line-height: 1.3; font-weight: 600; }
+  .grid .meta { display: block; margin-top: 2px; font-weight: 400; color: var(--muted); }
+  .status { color: var(--muted); }
+
+  .use { background: var(--ink); color: var(--code-ink); padding: 56px 0 64px; }
+  .use h2 { margin: 0 0 8px; font-size: 1.6rem; letter-spacing: -0.01em; }
+  .use p { margin: 0 0 28px; max-width: 56ch; color: #9fb0c1; }
+  .use a { color: #9db8ff; }
+  pre {
+    margin: 0 0 28px; padding: 18px 20px; overflow-x: auto;
+    background: #0b121a; color: var(--code-ink);
+    font: 0.9rem/1.6 var(--mono);
+  }
+  .sizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 24px; margin: 0 0 8px; }
+  .sizes div { border-left: 3px solid var(--accent); padding-left: 14px; }
+  .sizes b { display: block; font-size: 1.25rem; }
+  .sizes span { color: #9fb0c1; font-size: 0.95rem; }
+
+  footer { padding: 28px 0 40px; color: var(--muted); font-size: 0.9rem; }
+  footer p { margin: 0 0 6px; max-width: 70ch; }
+
+  @media (prefers-reduced-motion: reduce) { .shot img + img { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <h1>Exercise data your app can fetch</h1>
+  <p class="lede"><strong>876 exercises</strong> with names, instructions and muscle groups in several languages, plus small WebP images. Plain static files: no key, no signup, CORS open.</p>
+</header>
+
+<main>
+  <section class="live wrap" aria-labelledby="live-title">
+    <div class="bar">
+      <h2 id="live-title">Live from the files below</h2>
+      <p class="note" id="count"></p>
+      <span class="spacer"></span>
+      <label>
+        <span class="visually-hidden" style="position:absolute;left:-9999px">Language</span>
+        <select id="lang"></select>
+      </label>
+      <button class="shuffle" id="shuffle" type="button">Show other exercises</button>
+    </div>
+    <p class="status" id="status">Loading…</p>
+    <ul class="grid" id="grid"></ul>
+  </section>
+
+  <section class="use">
+    <div class="wrap">
+      <h2>Use it</h2>
+      <p>Fetch a language file once and keep it. Each record has the upstream fields, with <code>name</code> and <code>instructions</code> translated. Enum values stay in English so filters keep working; display text is in <code>labels</code>.</p>
+<pre><code id="snippet"></code></pre>
+      <div class="sizes">
+        <div><b>120 px</b><span>lists and grids</span></div>
+        <div><b>240 px</b><span>cards</span></div>
+        <div><b>480 px</b><span>detail screen</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Source, scripts and how to add a language: <a href="https://github.com/BuldiDev/free-exercise-db-i18n">github.com/BuldiDev/free-exercise-db-i18n</a></p>
+  <p>Data and images come from <a href="https://github.com/yuhonas/free-exercise-db">free-exercise-db</a> by yuhonas. Unlicense.</p>
+</footer>
+
+<script>
+(function () {
+  var base = location.href.replace(/[^/]*$/, "");
+  var grid = document.getElementById("grid");
+  var statusEl = document.getElementById("status");
+  var countEl = document.getElementById("count");
+  var select = document.getElementById("lang");
+  var cache = {};
+  var current = [];
+
+  document.getElementById("snippet").textContent =
+    'const base = "' + base + '";\n' +
+    'const list = await (await fetch(base + "exercises.it.json")).json();\n\n' +
+    'const ex = list[0];\n' +
+    'ex.name;                 // translated name\n' +
+    'ex.labels.primaryMuscles // translated muscle names\n' +
+    'base + "images/120/" + ex.id + "/0.webp"  // thumbnail\n' +
+    'base + "languages.json"                   // what is available';
+
+  function pick(list, n) {
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a.slice(0, n);
+  }
+
+  function render(list) {
+    grid.textContent = "";
+    pick(list, 12).forEach(function (ex) {
+      var li = document.createElement("li");
+      var fig = document.createElement("figure");
+      var shot = document.createElement("span");
+      shot.className = "shot";
+      ex.images.forEach(function (_, i) {
+        var img = new Image();
+        img.src = base + "images/240/" + ex.id + "/" + i + ".webp";
+        img.alt = i === 0 ? ex.name : "";
+        img.loading = "lazy";
+        shot.appendChild(img);
+      });
+      var cap = document.createElement("figcaption");
+      cap.textContent = ex.name;
+      var meta = document.createElement("span");
+      meta.className = "meta";
+      var muscles = (ex.labels && ex.labels.primaryMuscles) || ex.primaryMuscles;
+      meta.textContent = muscles.join(", ");
+      cap.appendChild(meta);
+      fig.appendChild(shot);
+      fig.appendChild(cap);
+      li.appendChild(fig);
+      grid.appendChild(li);
+    });
+  }
+
+  function load(file) {
+    if (cache[file]) return Promise.resolve(cache[file]);
+    return fetch(base + file).then(function (r) { return r.json(); }).then(function (d) {
+      cache[file] = d; return d;
+    });
+  }
+
+  function show() {
+    statusEl.textContent = "Loading…";
+    load(select.value).then(function (list) {
+      current = list;
+      countEl.textContent = list.length + " exercises in this file";
+      statusEl.textContent = "";
+      render(list);
+    }, function () {
+      statusEl.textContent = "Could not load the data. Reload the page to try again.";
+    });
+  }
+
+  select.addEventListener("change", show);
+  document.getElementById("shuffle").addEventListener("click", function () { render(current); });
+
+  fetch(base + "languages.json").then(function (r) { return r.json(); }).then(function (langs) {
+    langs.forEach(function (l) {
+      var o = document.createElement("option");
+      o.value = l.file; o.textContent = l.name;
+      select.appendChild(o);
+    });
+    var pref = (navigator.language || "en").slice(0, 2);
+    for (var i = 0; i < langs.length; i++) if (langs[i].code === pref) select.value = langs[i].file;
+    show();
+  }, function () {
+    statusEl.textContent = "Could not load the language list.";
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+[
+ {
+  "code": "en",
+  "name": "English",
+  "file": "exercises.json"
+ },
+ {
+  "code": "it",
+  "name": "Italiano",
+  "file": "exercises.it.json"
+ }
+]
