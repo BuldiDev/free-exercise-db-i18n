@@ -30,6 +30,11 @@
   "file": "exercises.hi.json"
  },
  {
+  "code": "id",
+  "name": "Bahasa Indonesia",
+  "file": "exercises.id.json"
+ },
+ {
   "code": "it",
   "name": "Italiano",
   "file": "exercises.it.json"

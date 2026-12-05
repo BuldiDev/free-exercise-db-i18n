@@ -1,0 +1,58 @@
+{
+ "force": {
+  "pull": "tarik",
+  "push": "dorong",
+  "static": "statis"
+ },
+ "level": {
+  "beginner": "pemula",
+  "intermediate": "menengah",
+  "expert": "lanjutan"
+ },
+ "mechanic": {
+  "compound": "majemuk",
+  "isolation": "isolasi"
+ },
+ "equipment": {
+  "body only": "berat badan sendiri",
+  "machine": "mesin",
+  "other": "lainnya",
+  "foam roll": "foam roller",
+  "kettlebells": "kettlebell",
+  "dumbbell": "dumbbell",
+  "cable": "kabel",
+  "barbell": "barbel",
+  "bands": "band",
+  "medicine ball": "medicine ball",
+  "exercise ball": "bola latihan",
+  "e-z curl bar": "batang EZ curl"
+ },
+ "category": {
+  "strength": "kekuatan",
+  "stretching": "peregangan",
+  "plyometrics": "pliometrik",
+  "strongman": "strongman",
+  "powerlifting": "powerlifting",
+  "cardio": "kardio",
+  "olympic weightlifting": "angkat besi Olimpiade"
+ },
+ "muscles": {
+  "abdominals": "perut",
+  "hamstrings": "hamstring",
+  "calves": "betis",
+  "shoulders": "bahu",
+  "adductors": "adduktor",
+  "glutes": "glutes",
+  "quadriceps": "quadriceps",
+  "biceps": "biseps",
+  "forearms": "lengan bawah",
+  "abductors": "abduktor",
+  "triceps": "triceps",
+  "chest": "dada",
+  "lower back": "punggung bawah",
+  "traps": "trapezius",
+  "middle back": "punggung tengah",
+  "lats": "lats",
+  "neck": "leher"
+ }
+}
