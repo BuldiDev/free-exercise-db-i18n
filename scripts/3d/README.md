@@ -6,4 +6,6 @@ Experiments for animated exercise renders and a web viewer.
 - `muscle_sheets.py` renders every one of the 17 muscle groups on its own, front and back.
 - `track.py` runs a pose detector on the two photos of each exercise and saves the 2D keypoints. It needs `ultralytics` and the `yolo11x-pose.pt` weights, which are AGPL-3.0 licensed. Only the extracted keypoints are kept in the repo, not the weights.
 
-The base model is not stored here yet. Download it from https://quaternius.com/packs/universalbasecharacters.html (CC0).
+`export_glb.py` writes `dist/models/body.glb` (white rigged body, muscle weights in `_MUSCLE0`..`_MUSCLE4`, order in `body.json`).
+
+The source model is Superhero Male from Quaternius Universal Base Characters (CC0), https://quaternius.com/packs/universalbasecharacters.html. Only the exported body is stored here.

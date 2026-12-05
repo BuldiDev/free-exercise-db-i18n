@@ -1,0 +1,29 @@
+{
+ "groups": [
+  "abdominals",
+  "abductors",
+  "adductors",
+  "biceps",
+  "calves",
+  "chest",
+  "forearms",
+  "glutes",
+  "hamstrings",
+  "lats",
+  "lower back",
+  "middle back",
+  "neck",
+  "quadriceps",
+  "shoulders",
+  "traps",
+  "triceps"
+ ],
+ "attributes": [
+  "_MUSCLE0",
+  "_MUSCLE1",
+  "_MUSCLE2",
+  "_MUSCLE3",
+  "_MUSCLE4"
+ ],
+ "note": "weight of group k is channel k%4 of attribute k//4"
+}
