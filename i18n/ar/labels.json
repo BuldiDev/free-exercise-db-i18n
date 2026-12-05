@@ -1,0 +1,58 @@
+{
+ "force": {
+  "pull": "سحب",
+  "push": "دفع",
+  "static": "ثابت"
+ },
+ "level": {
+  "beginner": "مبتدئ",
+  "intermediate": "متوسط",
+  "expert": "متقدم"
+ },
+ "mechanic": {
+  "compound": "مركب",
+  "isolation": "عزل"
+ },
+ "equipment": {
+  "body only": "وزن الجسم",
+  "machine": "جهاز",
+  "other": "أخرى",
+  "foam roll": "أسطوانة الفوم",
+  "kettlebells": "كيتل بل",
+  "dumbbell": "دمبل",
+  "cable": "كابل",
+  "barbell": "بار",
+  "bands": "أحزمة مقاومة",
+  "medicine ball": "كرة طبية",
+  "exercise ball": "كرة التمارين",
+  "e-z curl bar": "بار EZ"
+ },
+ "category": {
+  "strength": "قوة",
+  "stretching": "إطالة",
+  "plyometrics": "تمارين بليومترية",
+  "strongman": "رياضة القوة الكبرى",
+  "powerlifting": "رفع القوة",
+  "cardio": "تمارين هوائية",
+  "olympic weightlifting": "رفع الأثقال الأولمبي"
+ },
+ "muscles": {
+  "abdominals": "البطن",
+  "hamstrings": "أوتار الركبة",
+  "calves": "السمانة",
+  "shoulders": "الكتفان",
+  "adductors": "المقربات",
+  "glutes": "الأرداف",
+  "quadriceps": "الفخذ الأمامي",
+  "biceps": "العضلة ذات الرأسين",
+  "forearms": "الساعد",
+  "abductors": "المبعدات",
+  "triceps": "العضلة ثلاثية الرؤوس",
+  "chest": "الصدر",
+  "lower back": "أسفل الظهر",
+  "traps": "العضلة شبه المنحرفة",
+  "middle back": "منتصف الظهر",
+  "lats": "العضلة الظهرية العريضة",
+  "neck": "الرقبة"
+ }
+}

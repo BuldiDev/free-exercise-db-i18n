@@ -5,6 +5,11 @@
   "file": "exercises.json"
  },
  {
+  "code": "ar",
+  "name": "العربية",
+  "file": "exercises.ar.json"
+ },
+ {
   "code": "de",
   "name": "Deutsch",
   "file": "exercises.de.json"
@@ -18,6 +23,11 @@
   "code": "fr",
   "name": "Français",
   "file": "exercises.fr.json"
+ },
+ {
+  "code": "hi",
+  "name": "हिन्दी",
+  "file": "exercises.hi.json"
  },
  {
   "code": "it",
@@ -38,6 +48,11 @@
   "code": "pt",
   "name": "Português",
   "file": "exercises.pt.json"
+ },
+ {
+  "code": "ru",
+  "name": "Русский",
+  "file": "exercises.ru.json"
  },
  {
   "code": "zh",

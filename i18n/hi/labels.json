@@ -1,0 +1,58 @@
+{
+ "force": {
+  "pull": "पुल",
+  "push": "पुश",
+  "static": "स्टैटिक"
+ },
+ "level": {
+  "beginner": "बिगिनर",
+  "intermediate": "इंटरमीडिएट",
+  "expert": "एक्सपर्ट"
+ },
+ "mechanic": {
+  "compound": "कंपाउंड",
+  "isolation": "आइसोलेशन"
+ },
+ "equipment": {
+  "body only": "केवल शरीर",
+  "machine": "मशीन",
+  "other": "अन्य",
+  "foam roll": "फोम रोल",
+  "kettlebells": "केटलबेल",
+  "dumbbell": "डम्बल",
+  "cable": "केबल",
+  "barbell": "बारबेल",
+  "bands": "बैंड्स",
+  "medicine ball": "मेडिसिन बॉल",
+  "exercise ball": "एक्सरसाइज़ बॉल",
+  "e-z curl bar": "EZ कर्ल बार"
+ },
+ "category": {
+  "strength": "स्ट्रेंथ",
+  "stretching": "स्ट्रेचिंग",
+  "plyometrics": "प्लायोमेट्रिक्स",
+  "strongman": "स्ट्रॉन्गमैन",
+  "powerlifting": "पावरलिफ्टिंग",
+  "cardio": "कार्डियो",
+  "olympic weightlifting": "ओलंपिक वेटलिफ्टिंग"
+ },
+ "muscles": {
+  "abdominals": "एब्डॉमिनल्स",
+  "hamstrings": "हैमस्ट्रिंग्स",
+  "calves": "काल्व्स",
+  "shoulders": "शोल्डर्स",
+  "adductors": "एडक्टर्स",
+  "glutes": "ग्लूट्स",
+  "quadriceps": "क्वाड्रिसेप्स",
+  "biceps": "बाइसेप्स",
+  "forearms": "फोरआर्म्स",
+  "abductors": "एब्डक्टर्स",
+  "triceps": "ट्राइसेप्स",
+  "chest": "चेस्ट",
+  "lower back": "लोअर बैक",
+  "traps": "ट्रैप्स",
+  "middle back": "मिडिल बैक",
+  "lats": "लैट्स",
+  "neck": "नेक"
+ }
+}

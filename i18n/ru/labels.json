@@ -1,0 +1,58 @@
+{
+ "force": {
+  "pull": "Тяга",
+  "push": "Жим",
+  "static": "Статика"
+ },
+ "level": {
+  "beginner": "Новичок",
+  "intermediate": "Средний",
+  "expert": "Продвинутый"
+ },
+ "mechanic": {
+  "compound": "Базовое (многосуставное)",
+  "isolation": "Изолированное"
+ },
+ "equipment": {
+  "body only": "Собственный вес",
+  "machine": "Тренажёр",
+  "other": "Другое",
+  "foam roll": "Ролик (валик)",
+  "kettlebells": "Гиря",
+  "dumbbell": "Гантели",
+  "cable": "Блок",
+  "barbell": "Штанга",
+  "bands": "Резинки",
+  "medicine ball": "Медбол",
+  "exercise ball": "Фитбол",
+  "e-z curl bar": "EZ-гриф"
+ },
+ "category": {
+  "strength": "Силовые",
+  "stretching": "Растяжка",
+  "plyometrics": "Плиометрика",
+  "strongman": "Стронгмен",
+  "powerlifting": "Пауэрлифтинг",
+  "cardio": "Кардио",
+  "olympic weightlifting": "Тяжёлая атлетика"
+ },
+ "muscles": {
+  "abdominals": "Пресс",
+  "hamstrings": "Бицепс бедра",
+  "calves": "Икры",
+  "shoulders": "Плечи",
+  "adductors": "Приводящие",
+  "glutes": "Ягодичные",
+  "quadriceps": "Квадрицепсы",
+  "biceps": "Бицепс",
+  "forearms": "Предплечья",
+  "abductors": "Отводящие",
+  "triceps": "Трицепс",
+  "chest": "Грудные",
+  "lower back": "Поясница",
+  "traps": "Трапеции",
+  "middle back": "Середина спины",
+  "lats": "Широчайшие",
+  "neck": "Шея"
+ }
+}
