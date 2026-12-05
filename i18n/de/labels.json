@@ -1,0 +1,58 @@
+{
+ "force": {
+  "pull": "Ziehen",
+  "push": "Drücken",
+  "static": "Statisch"
+ },
+ "level": {
+  "beginner": "Anfänger",
+  "intermediate": "Fortgeschritten",
+  "expert": "Experte"
+ },
+ "mechanic": {
+  "compound": "Mehrgelenkig",
+  "isolation": "Isolation"
+ },
+ "equipment": {
+  "body only": "Körpergewicht",
+  "machine": "Maschine",
+  "other": "Sonstiges",
+  "foam roll": "Faszienrolle",
+  "kettlebells": "Kettlebells",
+  "dumbbell": "Kurzhantel",
+  "cable": "Kabelzug",
+  "barbell": "Langhantel",
+  "bands": "Widerstandsbänder",
+  "medicine ball": "Medizinball",
+  "exercise ball": "Gymnastikball",
+  "e-z curl bar": "SZ-Stange"
+ },
+ "category": {
+  "strength": "Kraft",
+  "stretching": "Dehnen",
+  "plyometrics": "Plyometrie",
+  "strongman": "Strongman",
+  "powerlifting": "Powerlifting",
+  "cardio": "Cardio",
+  "olympic weightlifting": "Olympisches Gewichtheben"
+ },
+ "muscles": {
+  "abdominals": "Bauchmuskeln",
+  "hamstrings": "Beinbeuger",
+  "calves": "Waden",
+  "shoulders": "Schultern",
+  "adductors": "Adduktoren",
+  "glutes": "Gesäßmuskeln",
+  "quadriceps": "Quadrizeps",
+  "biceps": "Bizeps",
+  "forearms": "Unterarme",
+  "abductors": "Abduktoren",
+  "triceps": "Trizeps",
+  "chest": "Brust",
+  "lower back": "Unterer Rücken",
+  "traps": "Trapezmuskel",
+  "middle back": "Mittlerer Rücken",
+  "lats": "Latissimus",
+  "neck": "Nacken"
+ }
+}

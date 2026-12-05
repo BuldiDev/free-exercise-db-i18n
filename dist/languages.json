@@ -5,8 +5,28 @@
   "file": "exercises.json"
  },
  {
+  "code": "de",
+  "name": "Deutsch",
+  "file": "exercises.de.json"
+ },
+ {
+  "code": "es",
+  "name": "Español",
+  "file": "exercises.es.json"
+ },
+ {
+  "code": "fr",
+  "name": "Français",
+  "file": "exercises.fr.json"
+ },
+ {
   "code": "it",
   "name": "Italiano",
   "file": "exercises.it.json"
+ },
+ {
+  "code": "pt",
+  "name": "Português",
+  "file": "exercises.pt.json"
  }
 ]

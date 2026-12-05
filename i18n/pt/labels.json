@@ -1,0 +1,58 @@
+{
+ "force": {
+  "pull": "puxar",
+  "push": "empurrar",
+  "static": "estático"
+ },
+ "level": {
+  "beginner": "iniciante",
+  "intermediate": "intermediário",
+  "expert": "avançado"
+ },
+ "mechanic": {
+  "compound": "composto",
+  "isolation": "isolado"
+ },
+ "equipment": {
+  "body only": "peso corporal",
+  "machine": "máquina",
+  "other": "outro",
+  "foam roll": "rolo de espuma",
+  "kettlebells": "kettlebells",
+  "dumbbell": "halter",
+  "cable": "cabo",
+  "barbell": "barra",
+  "bands": "elásticos",
+  "medicine ball": "medicine ball",
+  "exercise ball": "bola de exercício",
+  "e-z curl bar": "barra EZ"
+ },
+ "category": {
+  "strength": "força",
+  "stretching": "alongamento",
+  "plyometrics": "pliometria",
+  "strongman": "strongman",
+  "powerlifting": "powerlifting",
+  "cardio": "cardio",
+  "olympic weightlifting": "levantamento olímpico"
+ },
+ "muscles": {
+  "abdominals": "abdominais",
+  "hamstrings": "posteriores de coxa",
+  "calves": "panturrilhas",
+  "shoulders": "ombros",
+  "adductors": "adutores",
+  "glutes": "glúteos",
+  "quadriceps": "quadríceps",
+  "biceps": "bíceps",
+  "forearms": "antebraços",
+  "abductors": "abdutores",
+  "triceps": "tríceps",
+  "chest": "peitoral",
+  "lower back": "lombar",
+  "traps": "trapézio",
+  "middle back": "costas médias",
+  "lats": "dorsais",
+  "neck": "pescoço"
+ }
+}

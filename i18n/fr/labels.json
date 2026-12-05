@@ -1,0 +1,58 @@
+{
+ "force": {
+  "pull": "tirage",
+  "push": "poussée",
+  "static": "statique"
+ },
+ "level": {
+  "beginner": "débutant",
+  "intermediate": "intermédiaire",
+  "expert": "expert"
+ },
+ "mechanic": {
+  "compound": "polyarticulaire",
+  "isolation": "isolation"
+ },
+ "equipment": {
+  "body only": "poids du corps",
+  "machine": "machine",
+  "other": "autre",
+  "foam roll": "rouleau de massage",
+  "kettlebells": "kettlebells",
+  "dumbbell": "haltère",
+  "cable": "poulie",
+  "barbell": "barre",
+  "bands": "élastiques",
+  "medicine ball": "medecine ball",
+  "exercise ball": "ballon de gym",
+  "e-z curl bar": "barre EZ"
+ },
+ "category": {
+  "strength": "musculation",
+  "stretching": "étirements",
+  "plyometrics": "pliométrie",
+  "strongman": "strongman",
+  "powerlifting": "powerlifting",
+  "cardio": "cardio",
+  "olympic weightlifting": "haltérophilie"
+ },
+ "muscles": {
+  "abdominals": "abdominaux",
+  "hamstrings": "ischio-jambiers",
+  "calves": "mollets",
+  "shoulders": "épaules",
+  "adductors": "adducteurs",
+  "glutes": "fessiers",
+  "quadriceps": "quadriceps",
+  "biceps": "biceps",
+  "forearms": "avant-bras",
+  "abductors": "abducteurs",
+  "triceps": "triceps",
+  "chest": "pectoraux",
+  "lower back": "bas du dos",
+  "traps": "trapèzes",
+  "middle back": "milieu du dos",
+  "lats": "grands dorsaux",
+  "neck": "nuque"
+ }
+}
