@@ -1,0 +1,58 @@
+{
+ "force": {
+  "pull": "Çekiş",
+  "push": "İtiş",
+  "static": "Statik"
+ },
+ "level": {
+  "beginner": "Başlangıç",
+  "intermediate": "Orta",
+  "expert": "İleri"
+ },
+ "mechanic": {
+  "compound": "Birleşik",
+  "isolation": "İzolasyon"
+ },
+ "equipment": {
+  "body only": "Sadece vücut",
+  "machine": "Makine",
+  "other": "Diğer",
+  "foam roll": "Köpük silindir",
+  "kettlebells": "Kettlebell",
+  "dumbbell": "Dambıl",
+  "cable": "Kablo",
+  "barbell": "Halter",
+  "bands": "Lastik bant",
+  "medicine ball": "Tıbbi top",
+  "exercise ball": "Egzersiz topu",
+  "e-z curl bar": "EZ bar"
+ },
+ "category": {
+  "strength": "Güç",
+  "stretching": "Esneme",
+  "plyometrics": "Pliometri",
+  "strongman": "Strongman",
+  "powerlifting": "Powerlifting",
+  "cardio": "Kardiyo",
+  "olympic weightlifting": "Olimpik halter"
+ },
+ "muscles": {
+  "abdominals": "Karın",
+  "hamstrings": "Arka bacak",
+  "calves": "Baldır",
+  "shoulders": "Omuz",
+  "adductors": "Adduktorlar",
+  "glutes": "Kalça",
+  "quadriceps": "Ön bacak",
+  "biceps": "Biceps",
+  "forearms": "Önkol",
+  "abductors": "Abduktorlar",
+  "triceps": "Triceps",
+  "chest": "Göğüs",
+  "lower back": "Alt sırt",
+  "traps": "Trapez",
+  "middle back": "Orta sırt",
+  "lats": "Kanat kası",
+  "neck": "Boyun"
+ }
+}

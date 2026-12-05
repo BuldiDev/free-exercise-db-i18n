@@ -60,6 +60,11 @@
   "file": "exercises.ru.json"
  },
  {
+  "code": "tr",
+  "name": "Türkçe",
+  "file": "exercises.tr.json"
+ },
+ {
   "code": "zh",
   "name": "简体中文",
   "file": "exercises.zh.json"
