@@ -30,6 +30,11 @@
   "file": "exercises.ja.json"
  },
  {
+  "code": "ko",
+  "name": "한국어",
+  "file": "exercises.ko.json"
+ },
+ {
   "code": "pt",
   "name": "Português",
   "file": "exercises.pt.json"

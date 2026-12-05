@@ -1,0 +1,58 @@
+{
+ "force": {
+  "pull": "당기기",
+  "push": "밀기",
+  "static": "정적"
+ },
+ "level": {
+  "beginner": "초급",
+  "intermediate": "중급",
+  "expert": "상급"
+ },
+ "mechanic": {
+  "compound": "복합 관절",
+  "isolation": "단일 관절"
+ },
+ "equipment": {
+  "body only": "맨몸",
+  "machine": "머신",
+  "other": "기타",
+  "foam roll": "폼롤러",
+  "kettlebells": "케틀벨",
+  "dumbbell": "덤벨",
+  "cable": "케이블",
+  "barbell": "바벨",
+  "bands": "밴드",
+  "medicine ball": "메디신 볼",
+  "exercise ball": "짐볼",
+  "e-z curl bar": "EZ바"
+ },
+ "category": {
+  "strength": "근력",
+  "stretching": "스트레칭",
+  "plyometrics": "플라이오메트릭",
+  "strongman": "스트롱맨",
+  "powerlifting": "파워리프팅",
+  "cardio": "유산소",
+  "olympic weightlifting": "올림픽 역도"
+ },
+ "muscles": {
+  "abdominals": "복근",
+  "hamstrings": "햄스트링",
+  "calves": "종아리",
+  "shoulders": "어깨",
+  "adductors": "내전근",
+  "glutes": "둔근",
+  "quadriceps": "대퇴사두근",
+  "biceps": "이두근",
+  "forearms": "전완근",
+  "abductors": "외전근",
+  "triceps": "삼두근",
+  "chest": "가슴",
+  "lower back": "허리",
+  "traps": "승모근",
+  "middle back": "중부 등",
+  "lats": "광배근",
+  "neck": "목"
+ }
+}
