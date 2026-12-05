@@ -1,0 +1,58 @@
+{
+ "force": {
+  "static": "statico",
+  "pull": "trazione",
+  "push": "spinta"
+ },
+ "level": {
+  "beginner": "principiante",
+  "intermediate": "intermedio",
+  "expert": "esperto"
+ },
+ "mechanic": {
+  "isolation": "isolamento",
+  "compound": "composto"
+ },
+ "equipment": {
+  "medicine ball": "palla medica",
+  "dumbbell": "manubri",
+  "body only": "corpo libero",
+  "bands": "bande elastiche",
+  "kettlebells": "kettlebell",
+  "foam roll": "foam roller",
+  "cable": "cavi",
+  "machine": "macchina",
+  "barbell": "bilanciere",
+  "exercise ball": "palla da ginnastica",
+  "e-z curl bar": "barra EZ",
+  "other": "altro"
+ },
+ "category": {
+  "strength": "forza",
+  "stretching": "stretching",
+  "plyometrics": "pliometria",
+  "powerlifting": "powerlifting",
+  "olympic weightlifting": "sollevamento olimpico",
+  "strongman": "strongman",
+  "cardio": "cardio"
+ },
+ "muscles": {
+  "abdominals": "addominali",
+  "abductors": "abduttori",
+  "adductors": "adduttori",
+  "biceps": "bicipiti",
+  "calves": "polpacci",
+  "chest": "petto",
+  "forearms": "avambracci",
+  "glutes": "glutei",
+  "hamstrings": "femorali",
+  "lats": "dorsali",
+  "lower back": "zona lombare",
+  "middle back": "parte centrale della schiena",
+  "neck": "collo",
+  "quadriceps": "quadricipiti",
+  "shoulders": "spalle",
+  "traps": "trapezi",
+  "triceps": "tricipiti"
+ }
+}
