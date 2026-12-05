@@ -1,0 +1,58 @@
+{
+ "force": {
+  "pull": "拉",
+  "push": "推",
+  "static": "静态"
+ },
+ "level": {
+  "beginner": "初级",
+  "intermediate": "中级",
+  "expert": "高级"
+ },
+ "mechanic": {
+  "compound": "复合动作",
+  "isolation": "孤立动作"
+ },
+ "equipment": {
+  "body only": "徒手",
+  "machine": "器械",
+  "other": "其他",
+  "foam roll": "泡沫轴",
+  "kettlebells": "壶铃",
+  "dumbbell": "哑铃",
+  "cable": "绳索",
+  "barbell": "杠铃",
+  "bands": "弹力带",
+  "medicine ball": "药球",
+  "exercise ball": "健身球",
+  "e-z curl bar": "EZ弯举杠"
+ },
+ "category": {
+  "strength": "力量训练",
+  "stretching": "拉伸",
+  "plyometrics": "增强式训练",
+  "strongman": "大力士训练",
+  "powerlifting": "力量举",
+  "cardio": "有氧",
+  "olympic weightlifting": "奥林匹克举重"
+ },
+ "muscles": {
+  "abdominals": "腹肌",
+  "hamstrings": "腘绳肌",
+  "calves": "小腿",
+  "shoulders": "肩部",
+  "adductors": "内收肌",
+  "glutes": "臀肌",
+  "quadriceps": "股四头肌",
+  "biceps": "肱二头肌",
+  "forearms": "前臂",
+  "abductors": "外展肌",
+  "triceps": "肱三头肌",
+  "chest": "胸部",
+  "lower back": "下背部",
+  "traps": "斜方肌",
+  "middle back": "中背部",
+  "lats": "背阔肌",
+  "neck": "颈部"
+ }
+}

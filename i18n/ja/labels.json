@@ -1,0 +1,58 @@
+{
+ "force": {
+  "pull": "プル",
+  "push": "プッシュ",
+  "static": "スタティック"
+ },
+ "level": {
+  "beginner": "初級",
+  "intermediate": "中級",
+  "expert": "上級"
+ },
+ "mechanic": {
+  "compound": "複合関節（コンパウンド）",
+  "isolation": "単関節（アイソレーション）"
+ },
+ "equipment": {
+  "body only": "自重",
+  "machine": "マシン",
+  "other": "その他",
+  "foam roll": "フォームローラー",
+  "kettlebells": "ケトルベル",
+  "dumbbell": "ダンベル",
+  "cable": "ケーブル",
+  "barbell": "バーベル",
+  "bands": "バンド",
+  "medicine ball": "メディシンボール",
+  "exercise ball": "エクササイズボール",
+  "e-z curl bar": "EZカールバー"
+ },
+ "category": {
+  "strength": "筋力トレーニング",
+  "stretching": "ストレッチ",
+  "plyometrics": "プライオメトリクス",
+  "strongman": "ストロングマン",
+  "powerlifting": "パワーリフティング",
+  "cardio": "有酸素運動",
+  "olympic weightlifting": "オリンピックウエイトリフティング"
+ },
+ "muscles": {
+  "abdominals": "腹筋",
+  "hamstrings": "ハムストリングス",
+  "calves": "ふくらはぎ",
+  "shoulders": "肩",
+  "adductors": "内転筋",
+  "glutes": "臀筋",
+  "quadriceps": "大腿四頭筋",
+  "biceps": "上腕二頭筋",
+  "forearms": "前腕",
+  "abductors": "外転筋",
+  "triceps": "上腕三頭筋",
+  "chest": "胸",
+  "lower back": "腰",
+  "traps": "僧帽筋",
+  "middle back": "背中中部",
+  "lats": "広背筋",
+  "neck": "首"
+ }
+}

@@ -16,7 +16,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 I18N = os.path.join(ROOT, "i18n")
 FIELDS = ("force", "level", "mechanic", "equipment", "category")
-LANG_NAMES = {"it": "Italiano", "es": "Español", "fr": "Français", "de": "Deutsch", "pt": "Português"}
+LANG_NAMES = {"it": "Italiano", "es": "Español", "fr": "Français", "de": "Deutsch", "pt": "Português", "zh": "简体中文", "ja": "日本語", "ko": "한국어", "ru": "Русский", "hi": "हिन्दी", "ar": "العربية", "id": "Bahasa Indonesia", "tr": "Türkçe"}
 
 
 def load(path):
