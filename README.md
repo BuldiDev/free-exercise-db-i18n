@@ -1,164 +1,75 @@
-## Free Exercise DB 💪  &nbsp; [![Test, Lint & Deploy Site to Github Pages](https://github.com/yuhonas/free-exercise-db/actions/workflows/ci.yaml/badge.svg)](https://github.com/yuhonas/free-exercise-db/actions/workflows/ci.yaml) [![License: Unlicense](https://img.shields.io/badge/license-Unlicense-blue.svg)](http://unlicense.org/) [![GitHub stars](https://img.shields.io/github/stars/yuhonas/free-exercise-db?style=social)](https://github.com/yuhonas/free-exercise-db)
+# free-exercise-db-i18n
 
-Open Public Domain Exercise Dataset in `JSON` format, 800+ exercises with a browsable public searchable frontend
+A fork of [yuhonas/free-exercise-db](https://github.com/yuhonas/free-exercise-db) that adds translations and small web-ready images. The original data (876 exercises, English) is untouched. Translations live next to it, so upstream changes are easy to pull in.
 
-### Why?
+Italian is done. Other languages are welcome, see below.
 
-I started building another fitness related app and was looking for free/open source exercise lists and imagery I stumbled upon
-[exercises.json](https://github.com/wrkout/exercises.json) which was amazing though the data wasn't structured the way I wanted it and I also wanted a browsable/searchable frontend to the data inspired by [this issue](https://github.com/wrkout/exercises.json/issues/5) so I restructured the data and built a simple frontend to it :)
+## What's here
 
-### What do they look like?
+- `exercises/` – upstream exercise files and original JPG images, unchanged
+- `i18n/<lang>/` – one translation pack per language
+- `dist/exercises.json` – the upstream English file
+- `dist/exercises.<lang>.json` – exercises merged with a translation, built by script
+- `dist/images/<width>/<id>/<n>.webp` – thumbnails at 120, 240 and 480 px wide, plus `manifest.json` with file sizes
+- `scripts/` – build, check and thumbnail tools (Python 3, Pillow for images)
 
-All exercises are stored as seperate `JSON` documents and conform to the following [JSON Schema](./schema.json) eg.
+## Using it in an app
+
+Everything in `dist/` is published as a static site, so you can fetch it from any web or mobile app:
+
+```
+https://buldidev.github.io/free-exercise-db-i18n/exercises.it.json
+https://buldidev.github.io/free-exercise-db-i18n/images/240/3_4_Sit-Up/0.webp
+```
+
+GitHub Pages sends permissive CORS headers, so a plain `fetch` works from the browser too.
+
+```js
+const base = "https://buldidev.github.io/free-exercise-db-i18n";
+const list = await (await fetch(`${base}/exercises.it.json`)).json();
+
+const ex = list[0];
+console.log(ex.name, ex.labels.primaryMuscles);   // "Sit-up a 3/4", ["addominali"]
+const thumb = `${base}/images/120/${ex.id}/0.webp`; // small one for lists
+const big   = `${base}/images/480/${ex.id}/0.webp`; // detail view
+```
+
+Each translated record has the same fields as upstream. `name` and `instructions` are translated. Enum fields (`force`, `level`, `equipment`, `primaryMuscles`...) keep their English values so your filters keep working, and a `labels` object holds the display text:
 
 ```json
 {
-  "id": "Alternate_Incline_Dumbbell_Curl",
-  "name": "Alternate Incline Dumbbell Curl",
-  "force": "pull",
-  "level": "beginner",
-  "mechanic": "isolation",
-  "equipment": "dumbbell",
-  "primaryMuscles": [
-    "biceps"
-  ],
-  "secondaryMuscles": [
-    "forearms"
-  ],
-  "instructions": [
-    "Sit down on an incline bench with a dumbbell in each hand being held at arms length. Tip: Keep the elbows close to the torso.This will be your starting position.",
-  ],
-  "category": "strength",
-  "images": [
-    "Alternate_Incline_Dumbbell_Curl/0.jpg",
-    "Alternate_Incline_Dumbbell_Curl/1.jpg"
-  ]
+  "id": "3_4_Sit-Up",
+  "name": "Sit-up a 3/4",
+  "equipment": "body only",
+  "labels": { "equipment": "corpo libero", "primaryMuscles": ["addominali"] }
 }
 ```
-See [Alternate_Incline_Dumbbell_Curl.json](./exercises/Alternate_Incline_Dumbbell_Curl.json)
 
-To further explore the data, you can use [lite.datasette.io](https://lite.datasette.io/?json=https://github.com/yuhonas/free-exercise-db/blob/main/dist/exercises.json#/data/exercises?_facet_array=primaryMuscles&_facet=force&_facet=level&_facet=equipment)
+Which size to load: 120 px for lists and grids, 240 px for cards, 480 px for the detail screen. The WebP files are about a third of the size of the original JPGs at 480 px, and much less at the smaller sizes. If you'd rather not depend on GitHub Pages, copy `dist/` to your own storage or CDN, the layout is the same.
 
-### How do I use them?
-
-You can check the repo out and use the `JSON` files and images locally
-
-#### Alternatively
-
-You can leverage github's hosting and access the single or combined [exercises.json](https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json) and prefix any of image path's contained in the `JSON` with `https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/` to get a hosted version of the image eg. [Air_Bike/0.jpg](https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Air_Bike/0.jpg) or leverage something like [imagekit.io](https://imagekit.io/) for dynamic image resizing which is utlized on the frontend [ example site ](https://github.com/yuhonas/free-exercise-db/blob/main/site/src/components/PhotoGallery.vue#L44-L54)
-
-### Build tasks
-There are a number of helpful [Makefile](./Makefile) tasks that you can utilize
-
-#### Linting
-To lint all the `JSON` files against the [schema.json](./schema.json) use
+## Adding a language
 
 ```
-make lint
+python3 scripts/i18n.py new de      # creates i18n/de/ with English placeholders
+# translate the values in names.json, sentences.json and labels.json
+python3 scripts/i18n.py check de    # lists what is still missing
+python3 scripts/i18n.py build de    # writes dist/exercises.de.json
 ```
 
-#### Combining into a single JSON file
-If you make changes to any of the exercises or add new ones, to recombine all single `JSON` files into a single `JSON` containing an array of objects using the following make task
+- `names.json` maps exercise id to name
+- `sentences.json` maps each English instruction sentence to its translation. Many sentences repeat across exercises, so there are 3026 of them instead of about 3700.
+- `labels.json` has the display text for equipment, muscles, level and so on
 
-```sh
-make dist/exercises.json
-```
-_Note: requires [jq](https://stedolan.github.io/jq/)_
+If a translation is missing, the build falls back to the English text. `python3 scripts/i18n.py missing de` prints only the entries still to do, handy for splitting the work.
 
-#### Importing into PostgreSQL
-To combine all `JSON` files into [Newline Delimeted JSON](https://en.wikipedia.org/wiki/JSON_streaming#Newline-delimited_JSON) suitable for import into PostgreSQL use the following make task
+To rebuild the thumbnails: `python3 scripts/thumbnails.py`.
 
-```sh
-make dist/exercises.nd.json
-```
-_Note: requires [jq](https://stedolan.github.io/jq/)_
+## Translation notes
 
-See also [Importing JSON into PostgreSQL using COPY](https://konbert.com/blog/import-json-into-postgres-using-copy)
+The Italian pack was translated sentence by sentence and then reviewed by several independent passes. Gym terms that Italian gyms use as they are (clean, snatch, jerk, curl, push-up, kettlebell) are left in English. Pounds, feet and inches are converted to kg and cm. If you spot a mistake, open an issue or send a pull request against the pack file.
 
-### Browsable frontend
+## License and credits
 
-<img src="./site/public/screenshot.png" alt="Screenshot of browsable frontend" width="500">
+Released under the [Unlicense](LICENSE.md), same as upstream, so do what you like with it.
 
-There is a simple searchable/browsable frontend to the data written in [Vue.js](https://vuejs.org/)  available at [yuhonas.github.io/free-exercise-db](https://yuhonas.github.io/free-exercise-db/) all related code is in the [site](./site) directory
-
-
-#### Setup
-
-```sh
-npm install
-```
-
-#### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-#### Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-#### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-npm run test:unit
-```
-
-#### Run End-to-End Tests with [Cypress](https://www.cypress.io/)
-
-```sh
-npm run test:e2e:dev
-```
-
-This runs the end-to-end tests against the Vite development server.
-It is much faster than the production build.
-
-But it's still recommended to test the production build with `test:e2e` before deploying (e.g. in CI environments):
-
-```sh
-npm run build
-npm run test:e2e
-```
-
-#### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
-
-### TODO
-
-#### Incomplete fields
-
-The following fields are incomplete in _some_ `JSON` files and in such have had to allow `null` in [schema.json](./schema.json)
-
-* force
-* mechanic
-* equipment
-
-#### Images
-
-There are also a small number of duplicate images eg.
-
-```sh
-jdupes --summarize --recurse .
-
-Scanning: 2620 files, 874 items (in 1 specified)
-25 duplicate files (in 22 sets), occupying 809 KB
-```
-
-### Contributors
-
-<a href="https://github.com/yuhonas/free-exercise-db/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=yuhonas/free-exercise-db" />
-</a>
-
-Made with [contrib.rocks](https://contrib.rocks).
-
-Contributions are always welcome! Please read the contribution guidelines first.
-
-### Special Thanks 🙇
-* [Ollie Jennings](https://github.com/OllieJennings) for the original dataset at [exercises.json](https://github.com/wrkout/exercises.json)
-* flaticon for the favicon see [Sports-and-competition icons created by Dragon Icons - Flaticon](https://www.flaticon.com/free-icons/sports-and-competition)
+All the exercise data and images come from [free-exercise-db](https://github.com/yuhonas/free-exercise-db) by yuhonas, which itself started from the dataset by Ollie Jennings. Image rights are as declared upstream. Thumbnails here are resized copies of those images.
